@@ -88,21 +88,6 @@ class BaseStore:
         """
         return self.fs, self._full_path(varname, iternum)
 
-    def open_data_file(self, varname, iternum):
-        """Open the file for a specific variable and iteration number.
-
-        Parameters
-        ----------
-        varname : str
-        iternum : int
-
-        Returns
-        -------
-        fobj : file-like object
-        """
-        fs, path = self.get_fs_and_full_path(varname, iternum)
-        return fs.open(path)
-
     def open_mask_group(self):
         """Open the zarr group that contains the masks
 
